@@ -5,9 +5,18 @@ public:
         for(int i=0;i<nums.size();i++){
             nums[i] = abs(nums[i]);
         }
-        sort(nums.begin(),nums.end());
         int size = nums.size();
-        long long ans = 1LL*nums[size-1]*nums[size-2]*mult;
+        long long max = INT_MIN;
+        long long maxi = INT_MIN;
+        for(int i=0;i<size;i++){
+            if(nums[i] >= max){
+                maxi = max;
+                max = nums[i];
+            }else{
+                maxi = std::max(maxi,1LL*nums[i]);
+            }
+        }
+        long long ans = 1LL*maxi*max*mult;
         return ans;
     }
 };
